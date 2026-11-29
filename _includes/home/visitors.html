@@ -1,0 +1,28 @@
+{%- assign vcfg = site.data.moments.visitors -%}
+
+<section class="visitors-section" data-visitors-root data-endpoint="{{ vcfg.endpoint | default: '' | escape }}" aria-label="Visitor footprints">
+  <div class="visitors-map" data-visitors-stage>
+    <canvas class="visitors-map__canvas" data-visitors-canvas role="img" aria-label="Relative global visitor distribution map"></canvas>
+
+    <div class="visitors-map__tooltip" data-visitors-tooltip hidden>
+      <span class="visitors-map__tooltip-place" data-visitors-place>Hong Kong</span>
+      <span class="visitors-map__tooltip-sep" aria-hidden="true">&middot;</span>
+      <span class="visitors-map__tooltip-tier" data-visitors-tier>Frequent</span>
+    </div>
+  </div>
+
+  <p class="visitors-map__caption">Footprints of visitors from around the world</p>
+
+  <div hidden>
+    {%- for hub in vcfg.hubs -%}
+    <span
+      data-visitor-hub
+      data-name="{{ hub.name | escape }}"
+      data-lat="{{ hub.lat }}"
+      data-lon="{{ hub.lon }}"
+      data-tier="{{ hub.tier }}"
+      data-spread="{{ hub.spread | default: 8.5 }}"
+    ></span>
+    {%- endfor -%}
+  </div>
+</section>

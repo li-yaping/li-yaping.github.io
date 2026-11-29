@@ -20,6 +20,11 @@
   venue: "Preprint 2026"
   preprint: true
   image: "papers/manipscope.webp"
+  bibtex_type: "misc"
+  bibtex_key: "li2026manipscope"
+  bibtex_authors: "Jiacheng Li and Yaping Li and Congsheng Xu and Qingchen Liu and Haonan Wang and Zhijie Deng and Jiahu Qin"
+  bibtex_year: "2026"
+  bibtex_eprint: "2611.27305"
   page: "https://embodied-ai-research.github.io/ManipScope_webpage/"
   links:
     Project Page: "https://embodied-ai-research.github.io/ManipScope_webpage/"
@@ -31,6 +36,13 @@
   venue: "arXiv 2026"
   preprint: true
   image: "papers/shape.webp"
+  preview_video: "assets/video/overview.mp4"
+  preview_fallback: "assets/video/hero.mp4"
+  bibtex_type: "misc"
+  bibtex_key: "li2026shapediscretesupervisionparallel"
+  bibtex_authors: "Yaping Li and Zhihong Liu and Jiacheng Li and Yi Yang and Wenchao Yue and Mingzhe Ye and Xiangcheng Liu and Yiyang Chen and Haotian He and Qi Zhang and Haonan Wang and Dahua Lin and Zhijie Deng"
+  bibtex_year: "2026"
+  bibtex_eprint: "2611.24585"
   page: "https://li-yaping.github.io/SHAPE/"
   links:
     PDF: "https://arxiv.org/pdf/2611.24585"
@@ -44,6 +56,11 @@
   venue: "arXiv 2026"
   preprint: true
   image: "papers/skel-wam.webp"
+  bibtex_type: "misc"
+  bibtex_key: "cai2026skelwam"
+  bibtex_authors: "Zetao Cai and Yaping Li and Yiqun Wang and Xinyu Zhan and Yuyin Yang and Haoxiang Ma and Kailin Li and Tao Lu and Jiangmiao Pang and Linning Xu and Dahua Lin"
+  bibtex_year: "2026"
+  bibtex_eprint: "2609.21514"
   page: "https://healorcai.github.io/Skel-WAM/"
   links:
     PDF: "https://arxiv.org/pdf/2609.21514"
@@ -57,6 +74,11 @@
   venue: "arXiv 2026"
   preprint: true
   image: "papers/kai.webp"
+  bibtex_type: "misc"
+  bibtex_key: "li2026kaikinematicawareinterfacedataefficient"
+  bibtex_authors: "Yaping Li and Zhaxizhuoma and Qiaojun Yu and Jia Zeng and Dahua Lin and Jiangmiao Pang"
+  bibtex_year: "2026"
+  bibtex_eprint: "2607.24493"
   page: "https://li-yaping.github.io/KAI/"
   links:
     PDF: "https://arxiv.org/pdf/2607.24493"
@@ -67,6 +89,11 @@
   authors: "Yang Tian*, Yuyin Yang*, Yiman Xie*, Zetao Cai*, Xu Shi*, Ning Gao, Hangxu Liu, Xuekun Jiang, Zherui Qiu, Feng Yuan, Yaping Li, Ping Wang, Junhao Cai, Jia Zeng†, Hao Dong†, Jiangmiao Pang†"
   venue: "CVPR 2026"
   image: "papers/interndata-a1.webp"
+  bibtex_type: "inproceedings"
+  bibtex_key: "tian2026interndataa1"
+  bibtex_authors: "Yang Tian and Yuyin Yang and Yiman Xie and Zetao Cai and Xu Shi and Ning Gao and Hangxu Liu and Xuekun Jiang and Zherui Qiu and Feng Yuan and Yaping Li and Ping Wang and Junhao Cai and Jia Zeng and Hao Dong and Jiangmiao Pang"
+  bibtex_booktitle: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  bibtex_year: "2026"
   page: "https://internrobotics.github.io/interndata-a1.github.io/"
   links:
     PDF: "https://openaccess.thecvf.com/content/CVPR2026/papers/Tian_InternData-A1_Pioneering_High-Fidelity_Synthetic_Data_for_Pre-training_Generalist_Policy_CVPR_2026_paper.pdf"

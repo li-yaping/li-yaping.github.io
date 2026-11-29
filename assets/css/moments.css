@@ -1,0 +1,759 @@
+/* ==========================================================================
+   Ambient 3D Desk Objects (Bottom-Left 35mm Film Rolls + Bottom-Right Turntable)
+   Compact footprint harmonized with assets/css/home.css (zero wrapper card)
+   ========================================================================== */
+
+.desk-objects {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.desk-item {
+  --presence: 0.42;
+  position: fixed;
+  bottom: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  opacity: var(--presence, 0.42);
+  filter: saturate(calc(0.48 + var(--presence, 0.42) * 0.52));
+  transition: opacity 0.36s ease, filter 0.36s ease;
+}
+
+.desk-rolls {
+  left: 0.65rem;
+  z-index: 42;
+  align-items: flex-start;
+}
+
+.desk-rolls.is-unrolled {
+  --presence: 1 !important;
+  opacity: 1 !important;
+  filter: saturate(1) !important;
+  z-index: 46;
+}
+
+.desk-vinyl {
+  --presence: 0.4;
+  right: 0.65rem;
+  z-index: 41;
+  align-items: flex-end;
+}
+
+.desk-vinyl.is-spinning-idle {
+  --presence: 0.68;
+}
+
+.desk-item.is-hovered,
+.desk-item:focus-within {
+  --presence: 1 !important;
+  opacity: 1 !important;
+  filter: saturate(1) !important;
+}
+
+/* ==========================================================================
+   1. Bottom-Left: Compact 3D 35mm Film Canisters & Unrolling Film Strip
+   ========================================================================== */
+
+.rolls3d-stage {
+  position: relative;
+  width: 29.5rem;
+  max-width: calc(100vw - 1.3rem);
+  height: 13.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rolls3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rolls3d-hit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 13.5rem;
+  height: 8.6rem;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.desk-rolls.is-hovered:not(.is-unrolled) .rolls3d-hit {
+  width: 16.25rem;
+  height: 10.5rem;
+}
+
+.desk-rolls.is-unrolled .rolls3d-hit {
+  width: 100%;
+  height: 12rem;
+}
+
+/* Minimalist roll title & places (only visible when hovering a specific canister) */
+.rolls3d-caption {
+  position: absolute;
+  left: 0.65rem;
+  top: 0.9rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  pointer-events: none;
+  text-shadow: 0 1px 10px var(--bg), 0 0 16px var(--bg);
+}
+
+.rolls3d-caption[hidden],
+.desk-rolls.is-unrolled .rolls3d-caption {
+  display: none !important;
+}
+
+.rolls3d-caption__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.rolls3d-caption__sub {
+  font-size: 0.67rem;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+/* Clean English place pill above hovered frame on the unrolled 3D film strip */
+.rolls3d-frametag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  background: var(--bg-header);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  font-size: 0.66rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(var(--ft-x, 140px), var(--ft-y, 24px), 0) translateX(-50%);
+}
+
+.rolls3d-frametag[hidden] {
+  display: none !important;
+}
+
+/* Clean return pill button in unrolled state */
+.rolls3d-bar {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.1rem;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.rolls3d-bar[hidden] {
+  display: none !important;
+}
+
+.rolls3d-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.19rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-header);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 560;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.rolls3d-back:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  transform: translateX(-2px);
+}
+
+/* ==========================================================================
+   2. Bottom-Right: Compact 3D Turntable + Circular Looping Vinyl Carousel
+   ========================================================================== */
+
+.vinyl3d-stage {
+  position: relative;
+  width: 18.25rem;
+  height: 16.95rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.vinyl3d-wake {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12.75rem;
+  height: 8.75rem;
+  pointer-events: auto;
+}
+
+.vinyl3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.desk-vinyl.is-hovered .vinyl3d-canvas {
+  pointer-events: auto;
+}
+
+.vinyl3d-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 0.44rem;
+  background: var(--bg-header);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(var(--tx, 145px), calc(var(--ty, 18px) + 4px), 0) translateX(-50%) scale(0.97);
+  transition: opacity 0.2s ease;
+}
+
+html[data-theme="dark"] .vinyl3d-label {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vinyl3d-label[hidden] {
+  display: none !important;
+}
+
+.desk-vinyl.is-hovered .vinyl3d-label {
+  opacity: 1;
+  transform: translate3d(var(--tx, 145px), var(--ty, 18px), 0) translateX(-50%) scale(1);
+}
+
+.vinyl3d-label__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.vinyl3d-label__title {
+  font-size: 0.74rem;
+  font-weight: 640;
+  letter-spacing: 0.01em;
+  line-height: 1.22;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.vinyl3d-label__artist {
+  font-size: 0.63rem;
+  line-height: 1.18;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.vinyl3d-label__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 0.56rem;
+}
+
+.vinyl3d-label__eq[hidden] {
+  display: none !important;
+}
+
+.vinyl3d-label__eq i {
+  width: 2px;
+  height: 35%;
+  border-radius: 1px;
+  background: var(--accent);
+  animation: eq-bounce 0.85s ease-in-out infinite;
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.vinyl3d-label__eq.is-paused i {
+  animation-play-state: paused;
+  height: 30% !important;
+  opacity: 0.55;
+}
+
+.vinyl3d-label__eq i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.vinyl3d-label__eq i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { height: 28%; }
+  50% { height: 100%; }
+}
+
+/* ==========================================================================
+   3. 35mm Film Frame Loupe Lightbox
+   ========================================================================== */
+
+.film-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.film-lightbox[hidden] {
+  display: none !important;
+}
+
+.film-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 15, 20, 0.72);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+.film-lightbox__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: min(88vw, 58rem);
+  border-radius: 0.85rem;
+  border: 1px solid rgba(244, 185, 118, 0.22);
+  background: #14161a;
+  box-shadow: 0 26px 68px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: film-loupe-in 0.22s var(--ease-out) both;
+}
+
+@keyframes film-loupe-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.film-lightbox__rebate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.48rem 0.95rem;
+  background: #181512;
+  color: #e8dfd3;
+  font-size: 0.78rem;
+}
+
+.film-lightbox__rebate--top {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  border-bottom: 1px solid rgba(234, 179, 118, 0.14);
+}
+
+.film-lightbox__rebate--bottom {
+  border-top: 1px solid rgba(234, 179, 118, 0.14);
+}
+
+.film-lightbox__title {
+  color: #f3ece1;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.film-lightbox__counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(234, 179, 118, 0.82);
+}
+
+.film-lightbox__close {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f3ece1;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.film-lightbox__close:hover {
+  background: rgba(234, 179, 118, 0.18);
+  border-color: rgba(234, 179, 118, 0.5);
+}
+
+.film-lightbox__viewport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #0d0f12;
+  min-width: 18rem;
+  min-height: 14rem;
+}
+
+.film-lightbox__img {
+  display: block;
+  max-width: min(86vw, 56rem);
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.film-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 18, 24, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.film-lightbox__nav:hover {
+  background: rgba(36, 86, 201, 0.78);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.film-lightbox__nav--prev {
+  left: 0.75rem;
+}
+
+.film-lightbox__nav--next {
+  right: 0.75rem;
+}
+
+/* ==========================================================================
+   4. Bottom Dot-Matrix Visitor World Heatmap ("Visitors" — Zero Raw Counts)
+   ========================================================================== */
+
+:root {
+  --vmap-t0: #dfe3eb;
+  --vmap-t1: #c6dbff;
+  --vmap-t2: #84adff;
+  --vmap-t3: #4778e0;
+  --vmap-t4: #2456c9;
+}
+
+html[data-theme="dark"] {
+  --vmap-t0: #252c38;
+  --vmap-t1: #243a61;
+  --vmap-t2: #365da1;
+  --vmap-t3: #5b8ce6;
+  --vmap-t4: #8cb3ff;
+}
+
+.visitors-section {
+  margin-top: 6.75rem;
+  padding-top: 0;
+  padding-bottom: 0.25rem;
+}
+
+.visitors-map {
+  position: relative;
+  width: 100%;
+  max-width: 31rem;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.visitors-map__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 116 / 55;
+}
+
+.visitors-map__tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.64rem;
+  border-radius: 999px;
+  background: var(--bg-header);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+  font-size: 0.73rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(var(--vt-x, 0px), var(--vt-y, 0px), 0);
+  transition: opacity 0.16s ease;
+}
+
+html[data-theme="dark"] .visitors-map__tooltip {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.visitors-map__tooltip[hidden] {
+  display: none !important;
+}
+
+.visitors-map__tooltip-place {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.visitors-map__tooltip-sep,
+.visitors-map__tooltip-tier {
+  color: var(--text-muted);
+}
+
+.visitors-map__caption {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. Publication Cards: Smooth In-Column Video Preview + BibTeX Drawer
+   ========================================================================== */
+
+.paper__teaser--video {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.34s var(--ease-out), border-color 0.22s ease;
+}
+
+.paper__teaser--video > img {
+  transition: opacity 0.26s ease, transform 0.45s var(--ease-out);
+}
+
+.paper__preview-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.paper--has-video.is-previewing .paper__teaser--video {
+  border-color: var(--border-strong);
+}
+
+.paper--has-video.is-previewing .paper__teaser--video > img {
+  opacity: 0;
+  transform: scale(1.01);
+}
+
+.paper--has-video.is-previewing .paper__preview-video {
+  opacity: 1;
+}
+
+.paper__bib-btn {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.paper__bib-btn.is-open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.paper__bib {
+  margin-top: 0.65rem;
+  animation: micro-drawer-in 0.18s var(--ease-out) both;
+}
+
+.paper__bib[hidden] {
+  display: none !important;
+}
+
+.paper__bib-box {
+  position: relative;
+  padding: 0.68rem 0.85rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.paper:hover .paper__bib-box {
+  background: var(--bg);
+}
+
+.paper__bib-pre {
+  margin: 0;
+  padding-right: 3.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.73rem;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.paper__bib-copy {
+  position: absolute;
+  top: 0.48rem;
+  right: 0.52rem;
+  padding: 0.16rem 0.54rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 560;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.paper__bib-copy:hover,
+.paper__bib-copy.is-copied {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+@keyframes micro-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 68rem) {
+  .rolls3d-stage {
+    width: 25rem;
+    height: 11.25rem;
+  }
+
+  .vinyl3d-stage {
+    width: 15.5rem;
+    height: 14.4rem;
+  }
+
+  body:has(.desk-rolls.is-unrolled) .desk-vinyl {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .rolls3d-stage {
+    width: calc(100vw - 1.3rem);
+    height: 9.6rem;
+  }
+
+  .rolls3d-hit {
+    width: 8.8rem;
+    height: 5.8rem;
+  }
+
+  .vinyl3d-stage {
+    width: 11.25rem;
+    height: 10.45rem;
+  }
+
+  .vinyl3d-wake {
+    width: 7.8rem;
+    height: 5.5rem;
+  }
+
+  .visitors-section {
+    margin-top: 5rem;
+  }
+
+  .visitors-map__tooltip {
+    font-size: 0.72rem;
+    padding: 0.24rem 0.62rem;
+  }
+
+  .site-footer {
+    padding-bottom: 6.5rem;
+  }
+}
+
+@media print {
+  .desk-objects,
+  .film-lightbox {
+    display: none !important;
+  }
+}

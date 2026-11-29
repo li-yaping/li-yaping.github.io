@@ -1,0 +1,209 @@
+# ==============================================================================
+# Ambient 3D Desk Objects & Visitor Footprint Map Data (_data/moments.yml)
+# 1. rolls:    Bottom-Left 3D 35mm Film Canisters & Unrolling Film Strip
+# 2. records:  Bottom-Right 3D Turntable & Circular Looping Vinyl Carousel
+# 3. visitors: Bottom Dot-Matrix World Heatmap (relative tiers 1..4, zero numbers)
+# ==============================================================================
+
+rolls:
+  - id: roll-01
+    code: "01"
+    title: "Alps & Europe"
+    subtitle: "Switzerland · Italy · France"
+    palette: "cream"
+    frames:
+      - src: "/images/shared_photos/switzerland-01.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-02.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-03.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-04.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-05.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-06.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/switzerland-07.jpg"
+        place: "Switzerland"
+        en: "SWITZERLAND"
+      - src: "/images/shared_photos/italy-01.jpg"
+        place: "Italy"
+        en: "ITALY"
+      - src: "/images/shared_photos/italy-02.jpg"
+        place: "Italy"
+        en: "ITALY"
+      - src: "/images/shared_photos/france-01.jpg"
+        place: "France"
+        en: "FRANCE"
+
+  - id: roll-02
+    code: "02"
+    title: "Snow & Plateau"
+    subtitle: "Tibet · Heilongjiang"
+    palette: "terracotta"
+    frames:
+      - src: "/images/shared_photos/xizang-01.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-02.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-03.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-04.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-05.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-06.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-07.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/xizang-08.jpg"
+        place: "Tibet"
+        en: "TIBET"
+      - src: "/images/shared_photos/heilongjiang-01.jpg"
+        place: "Heilongjiang"
+        en: "HEILONGJIANG"
+
+  - id: roll-03
+    code: "03"
+    title: "Harbor & South"
+    subtitle: "Hong Kong · Guangzhou"
+    palette: "forest"
+    frames:
+      - src: "/images/shared_photos/hongkong-01.jpg"
+        place: "Hong Kong"
+        en: "HONG KONG"
+      - src: "/images/shared_photos/hongkong-02.jpg"
+        place: "Hong Kong"
+        en: "HONG KONG"
+      - src: "/images/shared_photos/hongkong-03.jpg"
+        place: "Hong Kong"
+        en: "HONG KONG"
+      - src: "/images/shared_photos/hongkong-04.jpg"
+        place: "Hong Kong"
+        en: "HONG KONG"
+      - src: "/images/shared_photos/hongkong-05.jpg"
+        place: "Hong Kong"
+        en: "HONG KONG"
+      - src: "/images/shared_photos/guangzhou-01.jpg"
+        place: "Guangzhou"
+        en: "GUANGZHOU"
+      - src: "/images/shared_photos/guangzhou-02.jpg"
+        place: "Guangzhou"
+        en: "GUANGZHOU"
+      - src: "/images/shared_photos/guangzhou-03.jpg"
+        place: "Guangzhou"
+        en: "GUANGZHOU"
+
+  - id: roll-04
+    code: "04"
+    title: "Coastline"
+    subtitle: "Shanghai · Kaohsiung · Xiamen"
+    palette: "cobalt"
+    frames:
+      - src: "/images/shared_photos/shanghai-01.jpg"
+        place: "Shanghai"
+        en: "SHANGHAI"
+      - src: "/images/shared_photos/shanghai-02.jpg"
+        place: "Shanghai"
+        en: "SHANGHAI"
+      - src: "/images/shared_photos/shanghai-03.jpg"
+        place: "Shanghai"
+        en: "SHANGHAI"
+      - src: "/images/shared_photos/kaohsiung-01.jpg"
+        place: "Kaohsiung"
+        en: "KAOHSIUNG"
+      - src: "/images/shared_photos/kaohsiung-02.jpg"
+        place: "Kaohsiung"
+        en: "KAOHSIUNG"
+      - src: "/images/shared_photos/xiamen-01.jpg"
+        place: "Xiamen"
+        en: "XIAMEN"
+
+records:
+  - id: xing-ying-bu-li
+    title: "形影不离"
+    artist: "张敬轩"
+    itunes_id: "1446374590"
+    itunes_query: "張敬軒 形影不離"
+    audio: ""
+
+  - id: dong-jing-ren-shou
+    title: "东京人寿"
+    artist: "容祖儿"
+    itunes_id: "1540895198"
+    itunes_query: "容祖兒 東京人壽"
+    audio: ""
+
+  - id: hua-hai
+    title: "花海"
+    artist: "MC 张天赋"
+    itunes_id: "1682193982"
+    itunes_query: "MC 張天賦 花海"
+    audio: ""
+
+  - id: feng-de-xing-zhuang
+    title: "风的形状"
+    artist: "岑宁儿"
+    itunes_id: "1576652481"
+    itunes_query: "岑寧兒 風的形狀"
+    audio: ""
+
+  - id: ge-dun-hua-yuan
+    title: "歌顿花园"
+    artist: "Gordon Flanders"
+    itunes_id: "1828179797"
+    itunes_query: "Gordon Flanders 歌頓花園"
+    audio: ""
+
+  - id: si-yue-wu-yu
+    title: "四月物语"
+    artist: "林家谦"
+    itunes_id: "1807943856"
+    itunes_query: "林家謙 四月物語"
+    audio: ""
+
+  - id: luo-hua-liu-shui
+    title: "落花流水"
+    artist: "陈奕迅"
+    itunes_id: "1442913410"
+    itunes_query: "陳奕迅 落花流水"
+    audio: ""
+
+  - id: ren-lei-bu-yi-fei-xing
+    title: "人类不宜飞行"
+    artist: "Dear Jane"
+    itunes_id: "1581090420"
+    itunes_query: "Dear Jane 人類不宜飛行"
+    audio: ""
+
+visitors:
+  # Live Cloudflare Workers + KV endpoint (see workers/visitor-footprints/README.md).
+  # Baseline hubs represent places lived/studied (tier 2) and traveled (tier 1);
+  # real global visitor footprints from Cloudflare KV are overlaid on top automatically.
+  endpoint: "https://yaping-visitor-footprints.p85931891.workers.dev"
+  hubs:
+    - { name: "Hong Kong", lat: 22.32, lon: 114.17, tier: 2, spread: 7.0 }
+    - { name: "Guangzhou & Shenzhen", lat: 23.13, lon: 113.26, tier: 2, spread: 8.5 }
+    - { name: "Singapore", lat: 1.35, lon: 103.82, tier: 2, spread: 6.0 }
+    - { name: "Shanghai", lat: 31.23, lon: 121.47, tier: 2, spread: 9.0 }
+    - { name: "Switzerland", lat: 46.82, lon: 8.23, tier: 1, spread: 6.8 }
+    - { name: "Italy", lat: 42.83, lon: 12.83, tier: 1, spread: 7.2 }
+    - { name: "France", lat: 46.60, lon: 2.40, tier: 1, spread: 7.5 }
+    - { name: "Tibet", lat: 29.65, lon: 91.17, tier: 1, spread: 9.5 }
+    - { name: "Heilongjiang", lat: 45.75, lon: 126.64, tier: 1, spread: 9.0 }
+    - { name: "Xiamen", lat: 24.48, lon: 118.09, tier: 1, spread: 6.0 }
+    - { name: "Kaohsiung", lat: 22.63, lon: 120.30, tier: 1, spread: 5.5 }

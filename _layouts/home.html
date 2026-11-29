@@ -30,10 +30,10 @@ layout: compress
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
-    <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
-    <link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png' | relative_url }}" sizes="32x32">
-    <link rel="icon" type="image/png" href="{{ '/images/favicon-192x192.png' | relative_url }}" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png?v=wave' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=wave' | relative_url }}">
+    <link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png?v=wave' | relative_url }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ '/images/favicon-192x192.png?v=wave' | relative_url }}" sizes="192x192">
     <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
 
     {%- comment -%} Set the color theme before the first paint. No line comments here: the HTML is compressed onto one line. {%- endcomment %}
@@ -51,6 +51,7 @@ layout: compress
 
     <link rel="preload" href="{{ '/assets/fonts/inter/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/moments.css' | relative_url }}">
   </head>
 
   <body>
@@ -132,7 +133,12 @@ layout: compress
         <h2 id="{{ block }}
       </section>
       {%- endfor %}
+
+      {% include home/visitors.html %}
+
     </main>
+
+    {% include home/moments.html %}
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
@@ -147,6 +153,11 @@ layout: compress
     </footer>
 
     <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/three.min.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/rolls-local-thumbs.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/moments.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/visitors-map.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/micro-widgets.js' | relative_url }}" defer></script>
     {% include analytics.html %}
   </body>
 </html>

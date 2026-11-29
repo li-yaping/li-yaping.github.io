@@ -1,0 +1,11 @@
+name = "yaping-visitor-footprints"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "li-yaping.github.io,localhost,127.0.0.1"
+
+[[kv_namespaces]]
+binding = "FOOTPRINTS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

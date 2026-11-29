@@ -1,0 +1,107 @@
+{%- assign rolls = site.data.moments.rolls -%}
+{%- assign records = site.data.moments.records -%}
+
+<div class="desk-objects" data-desk-3d>
+  <!-- ======================================================================
+       Bottom-Left: 3D 35mm Film Canisters & Unrolling Film Strip ("The Rolls")
+       ====================================================================== -->
+  <aside class="desk-item desk-rolls" data-desk-rolls aria-label="3D film rolls">
+    <div class="rolls3d-stage" data-rolls-stage>
+      <div class="rolls3d-hit" data-rolls-hit></div>
+
+      <canvas class="rolls3d-canvas" data-rolls-canvas></canvas>
+
+      <div class="rolls3d-caption" data-rolls-caption hidden>
+        <span class="rolls3d-caption__title" data-rolls-title></span>
+        <span class="rolls3d-caption__sub" data-rolls-sub></span>
+      </div>
+
+      <div class="rolls3d-frametag" data-rolls-frametag hidden>
+        <span class="rolls3d-frametag__label" data-rolls-frametag-label></span>
+      </div>
+
+      <div class="rolls3d-bar" data-rolls-bar hidden>
+        <button type="button" class="rolls3d-back" data-rolls-back>← Back</button>
+      </div>
+    </div>
+
+    <div hidden>
+      {%- for roll in rolls -%}
+      <div
+        data-roll-item
+        data-id="{{ roll.id | escape }}"
+        data-code="{{ roll.code | escape }}"
+        data-title="{{ roll.title | escape }}"
+        data-subtitle="{{ roll.subtitle | escape }}"
+        data-palette="{{ roll.palette | escape }}"
+      >
+        {%- for f in roll.frames -%}
+        {%- assign f_src = f.src | default: f -%}
+        {%- assign f_place = f.place | default: "" -%}
+        {%- assign f_en = f.en | default: "" -%}
+        <span data-roll-frame data-src="{{ f_src | relative_url }}" data-place="{{ f_place | escape }}" data-en="{{ f_en | escape }}"></span>
+        {%- endfor -%}
+      </div>
+      {%- endfor -%}
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       Bottom-Right: Minimalist 3D Turntable + Circular Looping Vinyl Carousel
+       ====================================================================== -->
+  <aside class="desk-item desk-vinyl" data-desk-vinyl aria-label="3D vinyl turntable">
+    <div class="vinyl3d-stage" data-vinyl-stage>
+      <div class="vinyl3d-wake" data-vinyl-wake></div>
+
+      <canvas class="vinyl3d-canvas" data-vinyl-canvas></canvas>
+
+      <div class="vinyl3d-label" data-vinyl-tag hidden>
+        <span class="vinyl3d-label__row">
+          <span class="vinyl3d-label__title" data-vinyl-tag-title>形影不离</span>
+          <span class="vinyl3d-label__eq" data-vinyl-tag-eq hidden aria-hidden="true"><i></i><i></i><i></i></span>
+        </span>
+        <span class="vinyl3d-label__artist" data-vinyl-tag-artist>张敬轩</span>
+      </div>
+    </div>
+
+    <div hidden>
+      {%- for rec in records -%}
+      <span
+        data-record-item
+        data-id="{{ rec.id | escape }}"
+        data-title="{{ rec.title | escape }}"
+        data-artist="{{ rec.artist | escape }}"
+        data-itunes-id="{{ rec.itunes_id | escape }}"
+        data-itunes-query="{{ rec.itunes_query | escape }}"
+        data-audio="{% if rec.audio != '' %}{{ rec.audio | relative_url }}{% endif %}"
+      ></span>
+      {%- endfor -%}
+    </div>
+
+    <audio data-vinyl-audio preload="none"></audio>
+  </aside>
+</div>
+
+<!-- ==========================================================================
+     35mm Film Frame Loupe Lightbox
+     ========================================================================== -->
+<div class="film-lightbox" data-film-lightbox hidden role="dialog" aria-modal="true" aria-label="Film frame preview">
+  <div class="film-lightbox__backdrop" data-film-lb-close></div>
+  <div class="film-lightbox__card">
+    <div class="film-lightbox__rebate film-lightbox__rebate--top">
+      <span data-film-lb-topmeta>Alps &amp; Europe</span>
+      <button type="button" class="film-lightbox__close" data-film-lb-close aria-label="Close preview">✕</button>
+    </div>
+
+    <div class="film-lightbox__viewport">
+      <button type="button" class="film-lightbox__nav film-lightbox__nav--prev" data-film-lb-prev aria-label="Previous frame">‹</button>
+      <img class="film-lightbox__img" data-film-lb-img alt="" />
+      <button type="button" class="film-lightbox__nav film-lightbox__nav--next" data-film-lb-next aria-label="Next frame">›</button>
+    </div>
+
+    <div class="film-lightbox__rebate film-lightbox__rebate--bottom">
+      <span class="film-lightbox__title" data-film-lb-title>Switzerland</span>
+      <span class="film-lightbox__counter" data-film-lb-counter>01 / 10</span>
+    </div>
+  </div>
+</div>
