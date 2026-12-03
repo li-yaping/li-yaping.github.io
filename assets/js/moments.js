@@ -125,17 +125,19 @@
     mouseNormY = (lastY / vh) * 2 - 1;
 
     if (rollsDesk && !rollsDesk.classList.contains("is-hovered") && !rollsDesk.classList.contains("is-unrolled")) {
-      var dxL = Math.max(0, lastX - 205);
-      var dyL = Math.max(0, vh - 140 - lastY);
-      var tL = Math.max(0, Math.min(1, 1 - Math.hypot(dxL, dyL) / 265));
+      var scL = Math.max(0.4, Math.min(1, vw / 1710));
+      var dxL = Math.max(0, lastX - 205 * scL);
+      var dyL = Math.max(0, vh - 140 * scL - lastY);
+      var tL = Math.max(0, Math.min(1, 1 - Math.hypot(dxL, dyL) / (265 * scL)));
       rollsDesk.style.setProperty("--presence", (0.42 + tL * 0.52).toFixed(3));
     }
 
     if (vinylDesk && !vinylDesk.classList.contains("is-hovered")) {
       var baseMin = vinylDesk.classList.contains("is-spinning-idle") ? 0.68 : 0.40;
-      var dxR = Math.max(0, vw - 195 - lastX);
-      var dyR = Math.max(0, vh - 140 - lastY);
-      var tR = Math.max(0, Math.min(1, 1 - Math.hypot(dxR, dyR) / 265));
+      var scR = Math.max(0.4, Math.min(1, vw / 1710));
+      var dxR = Math.max(0, vw - 195 * scR - lastX);
+      var dyR = Math.max(0, vh - 140 * scR - lastY);
+      var tR = Math.max(0, Math.min(1, 1 - Math.hypot(dxR, dyR) / (265 * scR)));
       vinylDesk.style.setProperty("--presence", (baseMin + tR * (0.94 - baseMin)).toFixed(3));
     }
   };
@@ -1531,7 +1533,7 @@
             frameAnchorVec.y = slotExitY + stripHeightWorld * 0.54;
             frameAnchorVec.project(rCamera);
             rCtrl.ftTargetX = Math.max(48, Math.min(sw - 48, (frameAnchorVec.x * 0.5 + 0.5) * sw));
-            rCtrl.ftTargetY = Math.max(8, Math.min(sh - 60, (-frameAnchorVec.y * 0.5 + 0.5) * sh - 20));
+            rCtrl.ftTargetY = Math.max(4, Math.min(sh - 48 * (sh / 212), (-frameAnchorVec.y * 0.5 + 0.5) * sh - 20 * (sh / 212)));
             if (!rCtrl.ftInit) {
               rCtrl.ftCurX = rCtrl.ftTargetX;
               rCtrl.ftCurY = rCtrl.ftTargetY;
@@ -1738,13 +1740,15 @@
 
     tickRolls();
 
-    window.addEventListener("resize", function () {
-      var nw = rStage.clientWidth || 656;
-      var nh = rStage.clientHeight || 296;
+    var syncRollsSize = function () {
+      var nw = rStage.clientWidth || 472;
+      var nh = rStage.clientHeight || 212;
       rCamera.aspect = nw / nh;
       rCamera.updateProjectionMatrix();
       rRenderer.setSize(nw, nh, false);
-    });
+    };
+    window.addEventListener("resize", syncRollsSize);
+    if (window.ResizeObserver) { new window.ResizeObserver(syncRollsSize).observe(rStage); }
   };
 
   /* =========================================================================
@@ -2609,9 +2613,10 @@
         projVec.project(vCamera);
         var halfTag = Math.max(54, (vTag.offsetWidth || 110) * 0.5);
         var px = (projVec.x * 0.5 + 0.5) * sw;
-        var py = (-projVec.y * 0.5 + 0.5) * sh - 34;
-        ctrl.tagTargetX = Math.max(halfTag + 8, Math.min(sw - halfTag - 8, px));
-        ctrl.tagTargetY = Math.max(4, Math.min(sh - 56, py));
+        var sV = sh / 271.2;
+        var py = (-projVec.y * 0.5 + 0.5) * sh - 34 * sV;
+        ctrl.tagTargetX = Math.max(halfTag + 6, Math.min(sw - halfTag - 6, px));
+        ctrl.tagTargetY = Math.max(3, Math.min(sh - 50 * sV, py));
       } else {
         projVec.set(-0.25, 1.05, 0.45);
         ttGroup.localToWorld(projVec);
@@ -3575,13 +3580,15 @@
 
     tickVinyl();
 
-    window.addEventListener("resize", function () {
-      var nw = vStage.clientWidth || 400;
-      var nh = vStage.clientHeight || 372;
+    var syncVinylSize = function () {
+      var nw = vStage.clientWidth || 292;
+      var nh = vStage.clientHeight || 271;
       vCamera.aspect = nw / nh;
       vCamera.updateProjectionMatrix();
       vRenderer.setSize(nw, nh, false);
-    });
+    };
+    window.addEventListener("resize", syncVinylSize);
+    if (window.ResizeObserver) { new window.ResizeObserver(syncVinylSize).observe(vStage); }
   };
 
   /* ---- 8. Boot Both 3D Desk Scenes ---- */

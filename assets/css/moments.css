@@ -13,7 +13,7 @@
 .desk-item {
   --presence: 0.42;
   position: fixed;
-  bottom: 0.3rem;
+  bottom: clamp(0.16rem, 0.281vw, 0.3rem);
   display: flex;
   flex-direction: column;
   pointer-events: none;
@@ -23,7 +23,7 @@
 }
 
 .desk-rolls {
-  left: 0.65rem;
+  left: clamp(0.35rem, 0.608vw, 0.65rem);
   z-index: 42;
   align-items: flex-start;
 }
@@ -37,7 +37,7 @@
 
 .desk-vinyl {
   --presence: 0.4;
-  right: 0.65rem;
+  right: clamp(0.35rem, 0.608vw, 0.65rem);
   z-index: 41;
   align-items: flex-end;
 }
@@ -59,9 +59,10 @@
 
 .rolls3d-stage {
   position: relative;
-  width: 29.5rem;
-  max-width: calc(100vw - 1.3rem);
-  height: 13.25rem;
+  width: clamp(11.8rem, 27.602vw, 29.5rem);
+  max-width: calc(100vw - 1rem);
+  aspect-ratio: 29.5 / 13.25;
+  height: auto;
   pointer-events: none;
   user-select: none;
 }
@@ -78,20 +79,20 @@
   left: 0;
   bottom: 0;
   z-index: 3;
-  width: 13.5rem;
-  height: 8.6rem;
+  width: clamp(5.4rem, 12.632vw, 13.5rem);
+  height: clamp(3.44rem, 8.047vw, 8.6rem);
   pointer-events: auto;
   touch-action: none;
 }
 
 .desk-rolls.is-hovered:not(.is-unrolled) .rolls3d-hit {
-  width: 16.25rem;
-  height: 10.5rem;
+  width: clamp(6.5rem, 15.205vw, 16.25rem);
+  height: clamp(4.2rem, 9.825vw, 10.5rem);
 }
 
 .desk-rolls.is-unrolled .rolls3d-hit {
   width: 100%;
-  height: 12rem;
+  height: 91%;
 }
 
 /* Minimalist roll title & places (only visible when hovering a specific canister) */
@@ -205,8 +206,9 @@
 
 .vinyl3d-stage {
   position: relative;
-  width: 18.25rem;
-  height: 16.95rem;
+  width: clamp(7.3rem, 17.076vw, 18.25rem);
+  aspect-ratio: 18.25 / 16.95;
+  height: auto;
   pointer-events: none;
   user-select: none;
 }
@@ -215,8 +217,8 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 12.75rem;
-  height: 8.75rem;
+  width: clamp(5.1rem, 11.93vw, 12.75rem);
+  height: clamp(3.5rem, 8.187vw, 8.75rem);
   pointer-events: auto;
 }
 
@@ -279,7 +281,7 @@ html[data-theme="dark"] .vinyl3d-label {
 }
 
 .vinyl3d-label__title {
-  font-size: 0.74rem;
+  font-size: clamp(0.58rem, 0.692vw, 0.74rem);
   font-weight: 640;
   letter-spacing: 0.01em;
   line-height: 1.22;
@@ -288,7 +290,7 @@ html[data-theme="dark"] .vinyl3d-label {
 }
 
 .vinyl3d-label__artist {
-  font-size: 0.63rem;
+  font-size: clamp(0.5rem, 0.589vw, 0.63rem);
   line-height: 1.18;
   color: var(--text-muted);
   white-space: nowrap;
@@ -700,60 +702,14 @@ html[data-theme="dark"] .visitors-map__tooltip {
 }
 
 @media (max-width: 68rem) {
-  .rolls3d-stage {
-    width: 25rem;
-    height: 11.25rem;
-  }
-
-  .vinyl3d-stage {
-    width: 15.5rem;
-    height: 14.4rem;
-  }
-
-  body:has(.desk-rolls.is-unrolled) .desk-vinyl {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
+  body:has(.desk-rolls.is-unrolled) .desk-vinyl { opacity: 0 !important; pointer-events: none !important; }
 }
-
 @media (max-width: 47.99rem) {
-  .rolls3d-stage {
-    width: calc(100vw - 1.3rem);
-    height: 9.6rem;
-  }
-
-  .rolls3d-hit {
-    width: 8.8rem;
-    height: 5.8rem;
-  }
-
-  .vinyl3d-stage {
-    width: 11.25rem;
-    height: 10.45rem;
-  }
-
-  .vinyl3d-wake {
-    width: 7.8rem;
-    height: 5.5rem;
-  }
-
-  .visitors-section {
-    margin-top: 5rem;
-  }
-
-  .visitors-map__tooltip {
-    font-size: 0.72rem;
-    padding: 0.24rem 0.62rem;
-  }
-
-  .site-footer {
-    padding-bottom: 6.5rem;
-  }
+  .desk-rolls.is-unrolled .rolls3d-stage { width: calc(100vw - 1rem); }
+  .visitors-section { margin-top: 5rem; }
+  .visitors-map__tooltip { font-size: 0.72rem; padding: 0.24rem 0.62rem; }
+  .site-footer { padding-bottom: 6.2rem; }
 }
-
 @media print {
-  .desk-objects,
-  .film-lightbox {
-    display: none !important;
-  }
+  .desk-objects, .film-lightbox { display: none !important; }
 }
