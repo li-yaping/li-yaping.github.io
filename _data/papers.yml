@@ -35,7 +35,7 @@
   authors: "Yaping Li, Zhihong Liu, Jiacheng Li, Yi Yang, Wenchao Yue, Mingzhe Ye, Xiangcheng Liu, Yiyang Chen, Haotian He, Qi Zhang, Haonan Wang, Dahua Lin, Zhijie Deng"
   venue: "arXiv 2026"
   preprint: true
-  image: "papers/shape.webp"
+  image: "papers/shape-teaser.png"
   preview_video: "assets/video/overview.mp4"
   preview_fallback: "assets/video/hero.mp4"
   bibtex_type: "misc"
