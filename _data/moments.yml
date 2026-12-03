@@ -136,55 +136,55 @@ rolls:
 records:
   - id: xing-ying-bu-li
     title: "形影不离"
-    artist: "张敬轩"
+    artist: "Hins Cheung"
     itunes_id: "1446374590"
     itunes_query: "張敬軒 形影不離"
     audio: ""
 
   - id: dong-jing-ren-shou
-    title: "东京人寿"
-    artist: "容祖儿"
+    title: "Live in the Moment"
+    artist: "Joey Yung"
     itunes_id: "1540895198"
     itunes_query: "容祖兒 東京人壽"
     audio: ""
 
   - id: hua-hai
-    title: "花海"
-    artist: "MC 张天赋"
+    title: "Floral Sea"
+    artist: "MC Cheung Tinfu"
     itunes_id: "1682193982"
     itunes_query: "MC 張天賦 花海"
     audio: ""
 
   - id: feng-de-xing-zhuang
     title: "风的形状"
-    artist: "岑宁儿"
+    artist: "Yoyo Sham"
     itunes_id: "1576652481"
     itunes_query: "岑寧兒 風的形狀"
     audio: ""
 
   - id: ge-dun-hua-yuan
-    title: "歌顿花园"
+    title: "Gordon's Garden"
     artist: "Gordon Flanders"
     itunes_id: "1828179797"
     itunes_query: "Gordon Flanders 歌頓花園"
     audio: ""
 
   - id: si-yue-wu-yu
-    title: "四月物语"
-    artist: "林家谦"
+    title: "April Whispers"
+    artist: "Terence Lam"
     itunes_id: "1807943856"
     itunes_query: "林家謙 四月物語"
     audio: ""
 
   - id: luo-hua-liu-shui
     title: "落花流水"
-    artist: "陈奕迅"
+    artist: "Eason Chan"
     itunes_id: "1442913410"
     itunes_query: "陳奕迅 落花流水"
     audio: ""
 
   - id: ren-lei-bu-yi-fei-xing
-    title: "人类不宜飞行"
+    title: "Grounded"
     artist: "Dear Jane"
     itunes_id: "1581090420"
     itunes_query: "Dear Jane 人類不宜飛行"

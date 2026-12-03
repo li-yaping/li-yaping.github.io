@@ -1789,11 +1789,11 @@
       ctx.font = "600 34px Georgia, 'PingFang SC', 'Noto Serif SC', serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(title, 256, 232);
+      ctx.fillText(title, 256, 232, 420);
 
       ctx.fillStyle = th.sub;
       ctx.font = "500 20px -apple-system, BlinkMacSystemFont, 'Inter', sans-serif";
-      ctx.fillText(artist, 256, 286);
+      ctx.fillText(artist, 256, 286, 420);
 
       var tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
@@ -2636,13 +2636,13 @@
 
     /* ---- Multi-Region & Collection-Aware Apple Music Cover + Audio Resolver ---- */
     var artistAliases = {
-      "张敬轩": ["張敬軒", "张敬轩", "hins cheung"],
-      "容祖儿": ["容祖兒", "容祖儿", "joey yung"],
-      "MC 张天赋": ["張天賦", "张天赋", "mc"],
-      "岑宁儿": ["岑寧兒", "岑宁儿", "yoyo sham"],
+      "Hins Cheung": ["張敬軒", "张敬轩", "hins cheung"],
+      "Joey Yung": ["容祖兒", "容祖儿", "joey yung"],
+      "MC Cheung Tinfu": ["張天賦", "张天赋", "mc"],
+      "Yoyo Sham": ["岑寧兒", "岑宁儿", "yoyo sham"],
       "Gordon Flanders": ["gordon flanders"],
-      "林家谦": ["林家謙", "林家谦", "terence lam"],
-      "陈奕迅": ["陳奕迅", "陈奕迅", "eason chan"],
+      "Terence Lam": ["林家謙", "林家谦", "terence lam"],
+      "Eason Chan": ["陳奕迅", "陈奕迅", "eason chan"],
       "Dear Jane": ["dear jane"]
     };
 
