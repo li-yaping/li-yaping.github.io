@@ -183,7 +183,7 @@
     return buildPolyBounds([pts]);
   });
 
-  /* ---- 2. Gentle Visited/Lived Baseline + Global Timezone + Live KV Overlay ---- */
+  /* ---- 2. Global Footprint Baseline + Live Cloudflare KV Overlay ---- */
   var baselineHubs = hubNodes
     .map(function (el) {
       return {
@@ -196,109 +196,48 @@
     })
     .filter(function (h) { return !isNaN(h.lat) && !isNaN(h.lon); });
 
-  var tzCoords = {
-    "Asia/Hong_Kong": { name: "Hong Kong", lat: 22.32, lon: 114.17, spread: 6.5 },
-    "Asia/Macau": { name: "Macau", lat: 22.20, lon: 113.54, spread: 5.8 },
-    "Asia/Shanghai": { name: "China", lat: 31.23, lon: 121.47, spread: 8.8 },
-    "Asia/Chongqing": { name: "Chongqing & Chengdu", lat: 30.57, lon: 104.07, spread: 8.5 },
-    "Asia/Urumqi": { name: "Western China", lat: 43.82, lon: 87.62, spread: 9.0 },
-    "Asia/Taipei": { name: "Taipei", lat: 25.03, lon: 121.56, spread: 6.0 },
-    "Asia/Singapore": { name: "Singapore", lat: 1.35, lon: 103.82, spread: 6.0 },
-    "Asia/Tokyo": { name: "Tokyo", lat: 35.68, lon: 139.69, spread: 7.8 },
-    "Asia/Seoul": { name: "Seoul", lat: 37.57, lon: 126.98, spread: 6.8 },
-    "Asia/Bangkok": { name: "Bangkok", lat: 13.76, lon: 100.50, spread: 7.5 },
-    "Asia/Ho_Chi_Minh": { name: "Vietnam", lat: 10.82, lon: 106.63, spread: 7.5 },
-    "Asia/Kuala_Lumpur": { name: "Malaysia", lat: 3.14, lon: 101.69, spread: 7.0 },
-    "Asia/Jakarta": { name: "Indonesia", lat: -6.21, lon: 106.85, spread: 8.2 },
-    "Asia/Manila": { name: "Philippines", lat: 14.60, lon: 120.98, spread: 7.5 },
-    "Asia/Kolkata": { name: "India", lat: 19.08, lon: 72.88, spread: 8.8 },
-    "Asia/Dubai": { name: "Dubai", lat: 25.20, lon: 55.27, spread: 7.0 },
-    "Asia/Jerusalem": { name: "Israel", lat: 32.09, lon: 34.78, spread: 6.5 },
-    "Europe/London": { name: "United Kingdom", lat: 51.51, lon: -0.13, spread: 8.0 },
-    "Europe/Dublin": { name: "Ireland", lat: 53.35, lon: -6.26, spread: 6.8 },
-    "Europe/Zurich": { name: "Switzerland", lat: 47.37, lon: 8.54, spread: 7.0 },
-    "Europe/Berlin": { name: "Germany", lat: 50.11, lon: 8.68, spread: 8.0 },
-    "Europe/Paris": { name: "France", lat: 48.86, lon: 2.35, spread: 7.8 },
-    "Europe/Rome": { name: "Italy", lat: 45.46, lon: 9.19, spread: 7.6 },
-    "Europe/Madrid": { name: "Spain", lat: 40.42, lon: -3.70, spread: 7.8 },
-    "Europe/Amsterdam": { name: "Netherlands", lat: 52.37, lon: 4.90, spread: 6.8 },
-    "Europe/Brussels": { name: "Belgium", lat: 50.85, lon: 4.35, spread: 6.5 },
-    "Europe/Vienna": { name: "Austria", lat: 48.21, lon: 16.37, spread: 7.0 },
-    "Europe/Stockholm": { name: "Sweden", lat: 59.33, lon: 18.07, spread: 8.2 },
-    "Europe/Oslo": { name: "Norway", lat: 59.91, lon: 10.75, spread: 8.2 },
-    "Europe/Copenhagen": { name: "Denmark", lat: 55.68, lon: 12.57, spread: 6.8 },
-    "Europe/Helsinki": { name: "Finland", lat: 60.17, lon: 24.94, spread: 8.0 },
-    "Europe/Warsaw": { name: "Poland", lat: 52.23, lon: 21.01, spread: 7.6 },
-    "Europe/Moscow": { name: "Moscow", lat: 55.76, lon: 37.62, spread: 8.8 },
-    "America/Los_Angeles": { name: "San Francisco Bay Area", lat: 37.62, lon: -122.25, spread: 9.0 },
-    "America/Vancouver": { name: "Vancouver", lat: 49.28, lon: -123.12, spread: 8.0 },
-    "America/Denver": { name: "Mountain US", lat: 39.74, lon: -104.99, spread: 8.5 },
-    "America/Chicago": { name: "Chicago & Midwest", lat: 41.88, lon: -87.63, spread: 8.8 },
-    "America/New_York": { name: "New York & Boston", lat: 41.40, lon: -73.20, spread: 9.0 },
-    "America/Toronto": { name: "Toronto & Montreal", lat: 44.50, lon: -77.50, spread: 8.5 },
-    "America/Mexico_City": { name: "Mexico", lat: 19.43, lon: -99.13, spread: 8.2 },
-    "America/Sao_Paulo": { name: "Brazil", lat: -23.55, lon: -46.63, spread: 8.8 },
-    "Australia/Sydney": { name: "Sydney & Melbourne", lat: -35.50, lon: 148.00, spread: 8.5 },
-    "Pacific/Auckland": { name: "New Zealand", lat: -36.85, lon: 174.76, spread: 7.5 }
-  };
+  var mirrorNodes = Array.prototype.slice.call(root.querySelectorAll("[data-kv-mirror-hub]"));
+  var mirrorHubs = mirrorNodes
+    .map(function (el) {
+      return {
+        name: el.getAttribute("data-name") || "Visitor",
+        lat: parseFloat(el.getAttribute("data-lat")) || 0,
+        lon: parseFloat(el.getAttribute("data-lon")) || 0,
+        tier: Math.max(1, Math.min(4, parseInt(el.getAttribute("data-tier"), 10) || 1)),
+        spread: parseFloat(el.getAttribute("data-spread")) || 7.8
+      };
+    })
+    .filter(function (h) { return !isNaN(h.lat) && !isNaN(h.lon); });
 
-  var viewerTzHub = null;
-  try {
-    var userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (userTz && tzCoords[userTz]) {
-      viewerTzHub = tzCoords[userTz];
-    }
-  } catch (e) {}
-
-  /* Overlay real visitor hubs ON TOP OF gentle lived/visited baseline without erasing baseline */
   var mergeFootprintLayers = function (liveList) {
     var merged = baselineHubs.map(function (b) {
-      return { name: b.name, lat: b.lat, lon: b.lon, tier: b.tier, spread: b.spread, isBase: true };
+      return { name: b.name, lat: b.lat, lon: b.lon, tier: b.tier, spread: b.spread };
     });
-
     if (Array.isArray(liveList)) {
       for (var i = 0; i < liveList.length; i += 1) {
         var lv = liveList[i];
-        var lat = Number(lv.lat);
-        var lon = Number(lv.lon);
+        var lat = Number(lv.lat), lon = Number(lv.lon);
         var tier = Math.max(1, Math.min(4, Number(lv.tier) || 1));
         var spread = Math.max(5.2, Math.min(13.0, Number(lv.spread) || 7.8));
         if (isNaN(lat) || isNaN(lon)) { continue; }
-
-        var matchIdx = -1;
-        var bestDist = 4.2;
+        var matchIdx = -1, bestDist = 4.2;
         for (var j = 0; j < merged.length; j += 1) {
           var d = Math.hypot(merged[j].lat - lat, merged[j].lon - lon);
           if (d < bestDist) { bestDist = d; matchIdx = j; }
         }
         if (matchIdx >= 0) {
           var cur = merged[matchIdx];
-          var boosted = Math.max(cur.tier, tier) + (tier >= cur.tier ? 1 : 0);
-          cur.tier = Math.min(4, boosted);
+          cur.tier = Math.min(4, Math.max(cur.tier, tier) + (tier >= cur.tier ? 1 : 0));
           cur.spread = Math.max(cur.spread, spread);
         } else {
-          merged.push({ name: String(lv.name || "Visitor"), lat: lat, lon: lon, tier: tier, spread: spread, isBase: false });
+          merged.push({ name: String(lv.name || "Visitor"), lat: lat, lon: lon, tier: tier, spread: spread });
         }
-      }
-    }
-
-    if (viewerTzHub) {
-      var foundTz = -1;
-      for (var t = 0; t < merged.length; t += 1) {
-        if (Math.hypot(merged[t].lat - viewerTzHub.lat, merged[t].lon - viewerTzHub.lon) < 4.2) {
-          foundTz = t; break;
-        }
-      }
-      if (foundTz >= 0) {
-        merged[foundTz].tier = Math.max(merged[foundTz].tier, 2);
-      } else {
-        merged.push({ name: viewerTzHub.name, lat: viewerTzHub.lat, lon: viewerTzHub.lon, tier: 2, spread: viewerTzHub.spread || 7.5, isBase: false });
       }
     }
     return merged;
   };
 
-  var hubs = mergeFootprintLayers([]);
+  var hubs = mergeFootprintLayers(mirrorHubs);
 
   /* ---- 3. Build Land Mask + 4-Tier Relative Intensity Grid ---- */
   var gridLand = new Uint8Array(COLS * ROWS);

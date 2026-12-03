@@ -191,9 +191,6 @@ records:
     audio: ""
 
 visitors:
-  # Live Cloudflare Workers + KV endpoint (see workers/visitor-footprints/README.md).
-  # Baseline hubs represent places lived/studied (tier 2) and traveled (tier 1);
-  # real global visitor footprints from Cloudflare KV are overlaid on top automatically.
   endpoint: "https://yaping-visitor-footprints.p85931891.workers.dev"
   hubs:
     - { name: "Hong Kong", lat: 22.32, lon: 114.17, tier: 2, spread: 7.0 }

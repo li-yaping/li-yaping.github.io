@@ -1,0 +1,41 @@
+name: Sync Real Visitor Footprints Mirror
+
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch real KV footprints from Cloudflare Worker
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, urllib.request
+          url = "https://yaping-visitor-footprints.p85931891.workers.dev"
+          req = urllib.request.Request(url, headers={"User-Agent": "GitHub-Mirror-Sync/1.0"})
+          with urllib.request.urlopen(req, timeout=15) as r:
+              data = json.loads(r.read().decode("utf-8"))
+          assert data.get("ok") and isinstance(data.get("hubs"), list) and len(data["hubs"]) > 0
+          dst = pathlib.Path("_data/footprints_mirror.json")
+          old = json.loads(dst.read_text("utf-8")) if dst.exists() else {}
+          if old.get("hubs") != data.get("hubs"):
+              dst.write_text(json.dumps(data, indent=2) + "\n", "utf-8")
+              print("Updated real KV mirror:", len(data["hubs"]), "hubs")
+          else:
+              print("No change in KV hubs.")
+          EOF
+      - name: Commit & trigger Pages rebuild only if hubs changed
+        run: |
+          if ! git diff --quiet _data/footprints_mirror.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/footprints_mirror.json
+            git commit -m "chore: sync real visitor footprints mirror from Cloudflare KV"
+            git push
+          fi

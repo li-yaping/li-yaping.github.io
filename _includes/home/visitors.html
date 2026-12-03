@@ -24,5 +24,17 @@
       data-spread="{{ hub.spread | default: 8.5 }}"
     ></span>
     {%- endfor -%}
+    {%- if site.data.footprints_mirror and site.data.footprints_mirror.hubs -%}
+    {%- for mhub in site.data.footprints_mirror.hubs -%}
+    <span
+      data-kv-mirror-hub
+      data-name="{{ mhub.name | escape }}"
+      data-lat="{{ mhub.lat }}"
+      data-lon="{{ mhub.lon }}"
+      data-tier="{{ mhub.tier }}"
+      data-spread="{{ mhub.spread | default: 7.8 }}"
+    ></span>
+    {%- endfor -%}
+    {%- endif -%}
   </div>
 </section>
