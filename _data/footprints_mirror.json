@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-03T16:47:46.348Z",
+  "updatedAt": "2026-12-04T10:09:56.757Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -15,6 +15,13 @@
       "lon": 139.69,
       "tier": 4,
       "spread": 7.8
+    },
+    {
+      "name": "Hong Kong",
+      "lat": 22.32,
+      "lon": 114.17,
+      "tier": 3,
+      "spread": 6.5
     },
     {
       "name": "Singapore",
@@ -38,13 +45,6 @@
       "spread": 6.8
     },
     {
-      "name": "Hong Kong",
-      "lat": 22.32,
-      "lon": 114.17,
-      "tier": 3,
-      "spread": 6.5
-    },
-    {
       "name": "San Jose",
       "lat": 37.34,
       "lon": -121.89,
@@ -64,6 +64,13 @@
       "lon": -0.13,
       "tier": 2,
       "spread": 8
+    },
+    {
+      "name": "Aspen",
+      "lat": 39.19,
+      "lon": -106.82,
+      "tier": 2,
+      "spread": 9.2
     }
   ]
 }
