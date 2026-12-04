@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-03T08:34:48.475Z",
+  "updatedAt": "2026-12-03T16:47:46.348Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -21,7 +21,7 @@
       "lat": 1.35,
       "lon": 103.82,
       "tier": 3,
-      "spread": 6.0
+      "spread": 6
     },
     {
       "name": "Los Angeles",
@@ -38,6 +38,13 @@
       "spread": 6.8
     },
     {
+      "name": "Hong Kong",
+      "lat": 22.32,
+      "lon": 114.17,
+      "tier": 3,
+      "spread": 6.5
+    },
+    {
       "name": "San Jose",
       "lat": 37.34,
       "lon": -121.89,
@@ -52,11 +59,11 @@
       "spread": 9.2
     },
     {
-      "name": "Hong Kong",
-      "lat": 22.32,
-      "lon": 114.17,
+      "name": "London, United Kingdom",
+      "lat": 51.51,
+      "lon": -0.13,
       "tier": 2,
-      "spread": 6.5
+      "spread": 8
     }
   ]
 }
