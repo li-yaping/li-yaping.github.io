@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-04T10:09:56.757Z",
+  "updatedAt": "2026-12-05T14:58:34.987Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -45,16 +45,16 @@
       "spread": 6.8
     },
     {
-      "name": "San Jose",
-      "lat": 37.34,
-      "lon": -121.89,
-      "tier": 2,
-      "spread": 9.2
-    },
-    {
       "name": "Dallas",
       "lat": 32.78,
       "lon": -96.81,
+      "tier": 3,
+      "spread": 9.2
+    },
+    {
+      "name": "San Jose",
+      "lat": 37.34,
+      "lon": -121.89,
       "tier": 2,
       "spread": 9.2
     },
