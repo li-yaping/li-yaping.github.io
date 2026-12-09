@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-08T08:37:22.178Z",
+  "updatedAt": "2026-12-09T07:00:40.627Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -85,6 +85,20 @@
       "lon": -81.42,
       "tier": 2,
       "spread": 9.2
+    },
+    {
+      "name": "New York City",
+      "lat": 40.71,
+      "lon": -74.01,
+      "tier": 2,
+      "spread": 9.2
+    },
+    {
+      "name": "Taichung, Taiwan",
+      "lat": 24.15,
+      "lon": 120.68,
+      "tier": 2,
+      "spread": 6.2
     }
   ]
 }
