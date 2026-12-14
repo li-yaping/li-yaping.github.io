@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-12T15:59:58.528Z",
+  "updatedAt": "2026-12-13T11:37:07.785Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -10,18 +10,18 @@
       "spread": 9.2
     },
     {
-      "name": "Tokyo, Japan",
-      "lat": 35.69,
-      "lon": 139.69,
-      "tier": 3,
-      "spread": 7.8
-    },
-    {
       "name": "Singapore",
       "lat": 1.35,
       "lon": 103.82,
       "tier": 3,
       "spread": 6
+    },
+    {
+      "name": "Tokyo, Japan",
+      "lat": 35.69,
+      "lon": 139.69,
+      "tier": 3,
+      "spread": 7.8
     },
     {
       "name": "Hong Kong",
@@ -45,18 +45,18 @@
       "spread": 9.2
     },
     {
-      "name": "Seoul, South Korea",
-      "lat": 37.57,
-      "lon": 126.98,
-      "tier": 2,
-      "spread": 6.8
-    },
-    {
       "name": "San Jose",
       "lat": 37.34,
       "lon": -121.89,
       "tier": 2,
       "spread": 9.2
+    },
+    {
+      "name": "Seoul, South Korea",
+      "lat": 37.57,
+      "lon": 126.98,
+      "tier": 2,
+      "spread": 6.8
     },
     {
       "name": "London, United Kingdom",
