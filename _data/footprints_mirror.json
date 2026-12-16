@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-15T19:59:39.415Z",
+  "updatedAt": "2026-12-16T07:09:12.428Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -106,6 +106,13 @@
       "lon": -122.12,
       "tier": 2,
       "spread": 9.2
+    },
+    {
+      "name": "Trelleborg, Sweden",
+      "lat": 55.38,
+      "lon": 13.16,
+      "tier": 2,
+      "spread": 8.5
     }
   ]
 }
