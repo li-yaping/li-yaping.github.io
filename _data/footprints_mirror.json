@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-14T16:53:05.068Z",
+  "updatedAt": "2026-12-15T19:59:39.415Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -99,6 +99,13 @@
       "lon": 120.68,
       "tier": 2,
       "spread": 6.2
+    },
+    {
+      "name": "Redmond",
+      "lat": 47.67,
+      "lon": -122.12,
+      "tier": 2,
+      "spread": 9.2
     }
   ]
 }
