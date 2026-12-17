@@ -17,14 +17,13 @@
 
 - title: "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation"
   authors: "Jiacheng Li, Yaping Li, Congsheng Xu, Qingchen Liu, Haonan Wang, Zhijie Deng†, Jiahu Qin†"
-  venue: "Preprint 2026"
-  preprint: true
+  venue: "ICLR 2027"
   image: "papers/manipscope.webp"
-  bibtex_type: "misc"
-  bibtex_key: "li2026manipscope"
+  bibtex_type: "inproceedings"
+  bibtex_key: "li2027manipscope"
   bibtex_authors: "Jiacheng Li and Yaping Li and Congsheng Xu and Qingchen Liu and Haonan Wang and Zhijie Deng and Jiahu Qin"
-  bibtex_year: "2026"
-  bibtex_eprint: "2611.27305"
+  bibtex_booktitle: "The Fifteenth International Conference on Learning Representations (ICLR)"
+  bibtex_year: "2027"
   page: "https://embodied-ai-research.github.io/ManipScope_webpage/"
   links:
     Project Page: "https://embodied-ai-research.github.io/ManipScope_webpage/"
