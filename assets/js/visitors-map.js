@@ -334,15 +334,21 @@
       }
     }
 
-    /* Ensure each hub's anchor dot displays at least its configured tier */
+    /* Ensure each hub's anchor dot displays its tier without lower-tier collisions overwriting higher-tier hubs */
+    var anchorScore = new Float32Array(COLS * ROWS);
     for (var m = 0; m < hubs.length; m += 1) {
       var mc = lonToCol(hubs[m].lon);
       var mr = latToRow(hubs[m].lat);
       var midx = mr * COLS + mc;
+      var dAnchor = Math.hypot(colToLon(mc) - hubs[m].lon, rowToLat(mr) - hubs[m].lat);
+      var score = hubs[m].tier * 100 - dAnchor;
       if (hubs[m].tier > gridTier[midx]) {
         gridTier[midx] = hubs[m].tier;
       }
-      gridOwner[midx] = m;
+      if (score > anchorScore[midx]) {
+        anchorScore[midx] = score;
+        gridOwner[midx] = m;
+      }
     }
   };
 
@@ -472,18 +478,21 @@
       return;
     }
 
-    /* Search exact cell or 1-cell neighborhood for comfortable touch/hover feel */
-    var foundOwner = -1;
-    var bestTier = 0;
-    for (var dr = -1; dr <= 1; dr += 1) {
-      for (var dc = -1; dc <= 1; dc += 1) {
-        var nr = row + dr;
-        var nc = col + dc;
-        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
-          var cellIdx = nr * COLS + nc;
-          if (gridTier[cellIdx] > bestTier && gridOwner[cellIdx] >= 0) {
-            bestTier = gridTier[cellIdx];
-            foundOwner = gridOwner[cellIdx];
+    /* Prefer the exact dot under the cursor first; fall back to 1-cell ring only on empty gaps */
+    var exactIdx = row * COLS + col;
+    var foundOwner = (gridTier[exactIdx] > 0 && gridOwner[exactIdx] >= 0) ? gridOwner[exactIdx] : -1;
+    if (foundOwner < 0) {
+      var bestScore = -1;
+      for (var dr = -1; dr <= 1; dr += 1) {
+        for (var dc = -1; dc <= 1; dc += 1) {
+          var nr = row + dr, nc = col + dc;
+          if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+            var cellIdx = nr * COLS + nc;
+            var sc = gridTier[cellIdx] * 10 - (Math.abs(dr) + Math.abs(dc));
+            if (gridTier[cellIdx] > 0 && gridOwner[cellIdx] >= 0 && sc > bestScore) {
+              bestScore = sc;
+              foundOwner = gridOwner[cellIdx];
+            }
           }
         }
       }
