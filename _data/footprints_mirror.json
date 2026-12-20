@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-19T14:03:54.898Z",
+  "updatedAt": "2026-12-19T17:58:35.867Z",
   "hubs": [
     {
       "name": "Council Bluffs",
@@ -120,6 +120,13 @@
       "lon": 75.32,
       "tier": 2,
       "spread": 7.8
+    },
+    {
+      "name": "Tulsa",
+      "lat": 36.15,
+      "lon": -95.99,
+      "tier": 2,
+      "spread": 9.2
     }
   ]
 }
