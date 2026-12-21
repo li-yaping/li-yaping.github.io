@@ -1,11 +1,18 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-20T14:00:46.543Z",
+  "updatedAt": "2026-12-21T05:10:04.013Z",
   "hubs": [
     {
       "name": "Council Bluffs",
       "lat": 41.26,
       "lon": -95.86,
+      "tier": 4,
+      "spread": 9.2
+    },
+    {
+      "name": "Los Angeles",
+      "lat": 34.04,
+      "lon": -118.23,
       "tier": 4,
       "spread": 9.2
     },
@@ -17,11 +24,11 @@
       "spread": 7.8
     },
     {
-      "name": "Los Angeles",
-      "lat": 34.04,
-      "lon": -118.23,
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82,
       "tier": 4,
-      "spread": 9.2
+      "spread": 6
     },
     {
       "name": "Hong Kong",
@@ -29,13 +36,6 @@
       "lon": 114.17,
       "tier": 4,
       "spread": 6.5
-    },
-    {
-      "name": "Singapore",
-      "lat": 1.35,
-      "lon": 103.82,
-      "tier": 4,
-      "spread": 6
     },
     {
       "name": "Dallas",
@@ -57,6 +57,13 @@
       "lon": 126.98,
       "tier": 2,
       "spread": 6.8
+    },
+    {
+      "name": "New York City",
+      "lat": 40.71,
+      "lon": -74.01,
+      "tier": 2,
+      "spread": 9.2
     },
     {
       "name": "Taichung, Taiwan",
@@ -94,13 +101,6 @@
       "spread": 9.2
     },
     {
-      "name": "New York City",
-      "lat": 40.71,
-      "lon": -74.01,
-      "tier": 2,
-      "spread": 9.2
-    },
-    {
       "name": "Redmond",
       "lat": 47.67,
       "lon": -122.12,
@@ -125,6 +125,27 @@
       "name": "Tulsa",
       "lat": 36.15,
       "lon": -95.99,
+      "tier": 2,
+      "spread": 9.2
+    },
+    {
+      "name": "Chicago",
+      "lat": 41.9,
+      "lon": -87.62,
+      "tier": 2,
+      "spread": 9.2
+    },
+    {
+      "name": "Warsaw, Poland",
+      "lat": 52.23,
+      "lon": 21.01,
+      "tier": 2,
+      "spread": 7.8
+    },
+    {
+      "name": "El Paso",
+      "lat": 31.77,
+      "lon": -106.3,
       "tier": 2,
       "spread": 9.2
     }
