@@ -1,18 +1,11 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-21T05:10:04.013Z",
+  "updatedAt": "2026-12-21T14:49:14.463Z",
   "hubs": [
     {
       "name": "Council Bluffs",
       "lat": 41.26,
       "lon": -95.86,
-      "tier": 4,
-      "spread": 9.2
-    },
-    {
-      "name": "Los Angeles",
-      "lat": 34.04,
-      "lon": -118.23,
       "tier": 4,
       "spread": 9.2
     },
@@ -29,6 +22,13 @@
       "lon": 103.82,
       "tier": 4,
       "spread": 6
+    },
+    {
+      "name": "Los Angeles",
+      "lat": 34.04,
+      "lon": -118.23,
+      "tier": 4,
+      "spread": 9.2
     },
     {
       "name": "Hong Kong",
