@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 
-I'm a second-year Ph.D. Student at the [MMLab](https://mmlab.ie.cuhk.edu.hk/), [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/english/index.html), supervised by Prof. [Dahua Lin](http://dahua.site/). Prior to this, I received my B.Eng. degree from [Sun Yat-sen University](https://www.sysu.edu.cn/sysuen/) in 2025. My research interests primarily lie in **Embodied AI** and **Robotic Manipulation**.
+I'm a second-year Ph.D. Student at the [MMLab](https://mmlab.ie.cuhk.edu.hk/), [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/english/index.html), supervised by Prof. [Dahua Lin](http://dahua.site/). Prior to this, I received my B.Eng. degree from [Sun Yat-sen University](https://www.sysu.edu.cn/sysuen/) in 2025. My research interests primarily lie in **Embodied AI** and **Robotic Manipulation**, with a focus on **Dexterous Manipulation**, **Human-to-Robot Transfer**, and **Robot-Use Agents / Embodied VLM Reasoning**.
 
 ## Publications
 
