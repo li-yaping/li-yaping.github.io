@@ -1,7 +1,14 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-23T01:01:52.270Z",
+  "updatedAt": "2026-12-26T10:52:01.251Z",
   "hubs": [
+    {
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82,
+      "tier": 4,
+      "spread": 6
+    },
     {
       "name": "Los Angeles",
       "lat": 34.04,
@@ -29,13 +36,6 @@
       "lon": 139.7,
       "tier": 4,
       "spread": 7.8
-    },
-    {
-      "name": "Singapore",
-      "lat": 1.35,
-      "lon": 103.82,
-      "tier": 4,
-      "spread": 6
     },
     {
       "name": "San Jose",
