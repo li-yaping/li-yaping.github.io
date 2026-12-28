@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-26T10:52:01.251Z",
+  "updatedAt": "2026-12-28T14:12:21.254Z",
   "hubs": [
     {
       "name": "Singapore",
@@ -17,6 +17,13 @@
       "spread": 9.2
     },
     {
+      "name": "Tokyo, Japan",
+      "lat": 35.68,
+      "lon": 139.7,
+      "tier": 4,
+      "spread": 7.8
+    },
+    {
       "name": "Council Bluffs",
       "lat": 41.26,
       "lon": -95.86,
@@ -29,13 +36,6 @@
       "lon": 114.17,
       "tier": 4,
       "spread": 6.5
-    },
-    {
-      "name": "Tokyo, Japan",
-      "lat": 35.68,
-      "lon": 139.7,
-      "tier": 4,
-      "spread": 7.8
     },
     {
       "name": "San Jose",
@@ -73,6 +73,13 @@
       "spread": 6.2
     },
     {
+      "name": "Redmond",
+      "lat": 47.66,
+      "lon": -122.16,
+      "tier": 2,
+      "spread": 9.2
+    },
+    {
       "name": "London, United Kingdom",
       "lat": 51.51,
       "lon": -0.13,
@@ -97,13 +104,6 @@
       "name": "Oak Ridge",
       "lat": 28.47,
       "lon": -81.42,
-      "tier": 2,
-      "spread": 9.2
-    },
-    {
-      "name": "Redmond",
-      "lat": 47.67,
-      "lon": -122.12,
       "tier": 2,
       "spread": 9.2
     },
@@ -155,6 +155,13 @@
       "lon": 2.38,
       "tier": 2,
       "spread": 8
+    },
+    {
+      "name": "Denpasar, Indonesia",
+      "lat": -8.65,
+      "lon": 115.22,
+      "tier": 2,
+      "spread": 8.8
     }
   ]
 }
