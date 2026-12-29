@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T04:34:12.554Z",
+  "updatedAt": "2026-12-29T09:15:08.307Z",
   "hubs": [
     {
       "name": "Los Angeles",
@@ -162,6 +162,13 @@
       "lon": 115.22,
       "tier": 2,
       "spread": 8.8
+    },
+    {
+      "name": "Salt Lake City",
+      "lat": 40.76,
+      "lon": -111.89,
+      "tier": 2,
+      "spread": 9.2
     }
   ]
 }
