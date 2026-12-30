@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T09:15:08.307Z",
+  "updatedAt": "2026-12-30T15:50:48.574Z",
   "hubs": [
     {
       "name": "Los Angeles",
@@ -59,6 +59,13 @@
       "spread": 6.8
     },
     {
+      "name": "London, United Kingdom",
+      "lat": 51.51,
+      "lon": -0.13,
+      "tier": 2,
+      "spread": 8
+    },
+    {
       "name": "New York City",
       "lat": 40.71,
       "lon": -74.01,
@@ -78,13 +85,6 @@
       "lon": -122.16,
       "tier": 2,
       "spread": 9.2
-    },
-    {
-      "name": "London, United Kingdom",
-      "lat": 51.51,
-      "lon": -0.13,
-      "tier": 2,
-      "spread": 8
     },
     {
       "name": "Aspen",
