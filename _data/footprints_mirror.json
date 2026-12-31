@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-30T15:50:48.574Z",
+  "updatedAt": "2026-12-31T08:23:38.367Z",
   "hubs": [
     {
       "name": "Los Angeles",
@@ -10,18 +10,18 @@
       "spread": 9.2
     },
     {
-      "name": "Singapore",
-      "lat": 1.35,
-      "lon": 103.82,
-      "tier": 4,
-      "spread": 6
-    },
-    {
       "name": "Tokyo, Japan",
       "lat": 35.68,
       "lon": 139.7,
       "tier": 4,
       "spread": 7.8
+    },
+    {
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82,
+      "tier": 4,
+      "spread": 6
     },
     {
       "name": "Council Bluffs",
